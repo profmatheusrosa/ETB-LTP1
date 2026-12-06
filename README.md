@@ -30,3 +30,14 @@ https://abre.ai/etb-ltp1-slides
 - **A1** - 26/03
 - **A2** - 30/05
 - **A3** - 25/06
+
+## Site do curso (VitePress)
+
+O conteúdo deste repositório também é publicado como um site com VitePress. Para executar localmente:
+
+```bash
+npm install
+npm run docs:dev
+```
+
+A cada `git push` para a branch `main` que inclua alterações em arquivos Markdown, o GitHub Actions compila e publica o site no GitHub Pages. Para que o site reflita alterações feitas no seu computador, ainda é necessário enviá-las ao GitHub com `git push`.
