@@ -51,6 +51,33 @@ function slugifyHeading(heading: string): string {
     .toLowerCase()
 }
 
+function headingItems(markdown: string, route: string): Array<Record<string, unknown>> {
+  const seen = new Map<string, number>()
+  let currentSection: Record<string, unknown> | undefined
+  const sectionItems: Array<Record<string, unknown>> = []
+
+  for (const match of markdown.matchAll(/^(#{2,3})\s+(.+?)\s*#*\s*$/gm)) {
+    const level = match[1].length
+    const text = match[2].trim()
+    const baseSlug = slugifyHeading(text)
+    const count = seen.get(baseSlug) || 0
+    seen.set(baseSlug, count + 1)
+    const slug = count === 0 ? baseSlug : `${baseSlug}-${count}`
+    const item: Record<string, unknown> = { text, link: `${route}#${slug}` }
+
+    if (level === 2) {
+      currentSection = item
+      sectionItems.push(item)
+    } else if (currentSection) {
+      const children = (currentSection.items as Array<Record<string, unknown>> | undefined) || []
+      children.push(item)
+      currentSection.items = children
+    }
+  }
+
+  return sectionItems
+}
+
 function theoryNavigation(): Array<Record<string, unknown>> {
   const theoryDirectory = join(root, 'teoria')
   const moduleDirectories = readdirSync(theoryDirectory)
@@ -62,41 +89,33 @@ function theoryNavigation(): Array<Record<string, unknown>> {
     const moduleFiles = readdirSync(directory)
       .filter((name) => extname(name).toLowerCase() === '.md')
       .sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }))
+    if (moduleFiles.length === 0) return []
 
-    return moduleFiles.map((file) => {
-      const absolutePath = join(directory, file)
-      const markdown = readFileSync(absolutePath, 'utf8')
-      const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || file
-      const route = `/${relative(root, absolutePath).split(sep).join('/').replace(/\.md$/i, '')}`
-      const seen = new Map<string, number>()
-      let currentSection: Record<string, unknown> | undefined
-      const sectionItems: Array<Record<string, unknown>> = []
+    const directoryName = directory.split(sep).at(-1) || ''
+    const indexFile = moduleFiles.find((file) => file.toLowerCase() === `${directoryName}.md`.toLowerCase()) || moduleFiles[0]
+    const indexPath = join(directory, indexFile)
+    const indexMarkdown = readFileSync(indexPath, 'utf8')
+    const title = indexMarkdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || directoryName
+    const indexRoute = `/${relative(root, indexPath).split(sep).join('/').replace(/\.md$/i, '')}`
+    const items: Array<Record<string, unknown>> = [{ text: 'Abrir módulo', link: indexRoute }]
 
-      for (const match of markdown.matchAll(/^(#{2,3})\s+(.+?)\s*#*\s*$/gm)) {
-        const level = match[1].length
-        const text = match[2].trim()
-        const baseSlug = slugifyHeading(text)
-        const count = seen.get(baseSlug) || 0
-        seen.set(baseSlug, count + 1)
-        const slug = count === 0 ? baseSlug : `${baseSlug}-${count}`
-        const item: Record<string, unknown> = { text, link: `${route}#${slug}` }
-
-        if (level === 2) {
-          currentSection = item
-          sectionItems.push(item)
-        } else if (currentSection) {
-          const children = (currentSection.items as Array<Record<string, unknown>> | undefined) || []
-          children.push(item)
-          currentSection.items = children
-        }
+    if (moduleFiles.length === 1) {
+      items.push(...headingItems(indexMarkdown, indexRoute))
+    } else {
+      for (const file of moduleFiles) {
+        if (file === indexFile) continue
+        const absolutePath = join(directory, file)
+        const markdown = readFileSync(absolutePath, 'utf8')
+        const pageTitle = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || file
+        const route = `/${relative(root, absolutePath).split(sep).join('/').replace(/\.md$/i, '')}`
+        const page: Record<string, unknown> = { text: pageTitle, link: route }
+        const subheadings = headingItems(markdown, route)
+        if (subheadings.length > 0) page.items = subheadings
+        items.push(page)
       }
+    }
 
-      return {
-        text: title,
-        collapsed: false,
-        items: [{ text: 'Abrir módulo', link: route }, ...sectionItems],
-      }
-    })
+    return [{ text: title, collapsed: false, items }]
   })
 }
 
@@ -126,7 +145,7 @@ export default defineConfig({
       '/exercicios/': [{ text: 'Exercícios', collapsed: false, items: markdownItems('exercicios') }],
       '/projetos/': [{ text: 'Projetos', collapsed: false, items: markdownItems('projetos') }],
     },
-    outline: [2, 3],
+    outline: { level: [2, 3], label: 'Nesta página' },
     search: { provider: 'local' },
     editLink: {
       pattern: 'https://github.com/profmatheusrosa/ETB-LTP1/edit/main/:path',
