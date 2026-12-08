@@ -299,11 +299,11 @@ Embora não seja um tipo primitivo, a classe `String` é fundamental em Java par
 
     ```java
     String frase = "  Aprender Java é divertido!  ";
-    System.out.println("Tamanho: " + frase.length()); // Saída: 29
+    System.out.println("Tamanho: " + frase.length()); // Saída: 30
     System.out.println("Maiúsculas: " + frase.toUpperCase());
     System.out.println("Caractere no índice 3: " + frase.charAt(3)); // Saída: p
-    System.out.println("Substring (do 9): " + frase.substring(9)); // Saída: Java é divertido!
-    System.out.println("Substring (9 a 13): " + frase.substring(9, 13)); // Saída: Java
+    System.out.println("Substring (do 11): " + frase.substring(11)); // Saída: Java é divertido! (com dois espaços finais)
+    System.out.println("Substring (11 a 15): " + frase.substring(11, 15)); // Saída: Java
     System.out.println("Contém 'Java'? " + frase.contains("Java")); // Saída: true
     System.out.println("Substituir ' ' por '-': " + frase.replace(' ', '-'));
     System.out.println("Sem espaços extras: '" + frase.trim() + "'"); // Saída: 'Aprender Java é divertido!'
@@ -891,9 +891,5 @@ Este desafio integra `Scanner`, tipos `double`, operadores aritméticos, `if-els
 
 ---
 
-**Próximos Passos (Sugestão para Módulo 2):**
-
-*   Arrays (Vetores e Matrizes)
-*   Métodos (Funções)
-*   Introdução à Orientação a Objetos (Classes, Atributos, Métodos, Objetos, Construtores)
+**Próximo módulo:** [Programação Orientada a Objetos](../modulo2/modulo2.md).
 *   Encapsulamento

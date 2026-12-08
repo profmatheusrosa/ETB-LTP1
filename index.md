@@ -1,30 +1,15 @@
----
-layout: home
+# Teoria de LTP1
 
-hero:
-  name: "LTP1 · ETB"
-  text: "Linguagens e Técnicas de Programação I"
-  tagline: Material de apoio para aprender lógica, Java e programação orientada a objetos.
-  actions:
-    - theme: brand
-      text: Começar pela teoria
-      link: /teoria/modulo1/modulo1
-    - theme: alt
-      text: Ir para os exercícios
-      link: /exercicios/01_exercicios_entrada_saida_dados
+A trilha teórica organiza os conteúdos de Java em módulos. Use a barra lateral para navegar pelas seções e subtópicos de cada módulo.
 
-features:
-  - title: Teoria
-    details: Conceitos fundamentais de Java, estruturas de controle e programação orientada a objetos.
-    link: /teoria/modulo1/modulo1
-  - title: Exercícios
-    details: Pratique os conteúdos com listas organizadas por assunto.
-    link: /exercicios/01_exercicios_entrada_saida_dados
-  - title: Projetos
-    details: Consulte as orientações dos projetos práticos das avaliações A1, A2 e A3.
-    link: /projetos/projetoA1/projetoA1
----
+## Módulos teóricos
 
-## Como usar este material
+1. [Fundamentos da Programação com Java](teoria/modulo1/modulo1.md) — ambiente, tipos, variáveis, operadores, entrada e saída, seleção e repetição.
+2. [Programação Orientada a Objetos](teoria/modulo2/modulo2.md) — classes, objetos, métodos, construtores, encapsulamento, herança, polimorfismo, classes abstratas e interfaces.
+3. [Arrays e Coleções de Objetos](teoria/modulo3/modulo3.md) — arrays, matrizes, `List`, `Set` e `Map`.
+4. [Manipulação de Strings](teoria/modulo4/modulo4.md) — comparação, busca, transformação, formatação, `StringBuilder` e `StringBuffer`.
+5. [Exceções e Validação de Dados](teoria/modulo5/modulo5.md) — tratamento de erros, validações e exceções personalizadas usadas nos projetos.
 
-Escolha uma seção no menu superior ou na barra lateral. Os arquivos são mantidos em Markdown neste repositório; ao enviar alterações para a branch `main`, o GitHub Actions reconstrói e publica o site automaticamente.
+## Praticar
+
+Acesse os [exercícios](/exercicios/01_exercicios_entrada_saida_dados) e os [projetos práticos](/projetos/projetoA1/projetoA1) para aplicar os conceitos.

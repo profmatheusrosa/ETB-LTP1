@@ -37,6 +37,74 @@ function markdownItems(directory: string): Array<Record<string, unknown>> {
     })
 }
 
+function slugifyHeading(heading: string): string {
+  return heading
+    .replace(/<[^>]*>/g, '')
+    .replace(/`([^`]*)`/g, '$1')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u0000-\u001f]/g, '')
+    .replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/^(\d)/, '_$1')
+    .toLowerCase()
+}
+
+function theoryNavigation(): Array<Record<string, unknown>> {
+  const theoryDirectory = join(root, 'teoria')
+  const moduleDirectories = readdirSync(theoryDirectory)
+    .map((name) => join(theoryDirectory, name))
+    .filter((path) => statSync(path).isDirectory())
+    .sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }))
+
+  return moduleDirectories.flatMap((directory) => {
+    const moduleFiles = readdirSync(directory)
+      .filter((name) => extname(name).toLowerCase() === '.md')
+      .sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }))
+
+    return moduleFiles.map((file) => {
+      const absolutePath = join(directory, file)
+      const markdown = readFileSync(absolutePath, 'utf8')
+      const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || file
+      const route = `/${relative(root, absolutePath).split(sep).join('/').replace(/\.md$/i, '')}`
+      const seen = new Map<string, number>()
+      let currentSection: Record<string, unknown> | undefined
+      const sectionItems: Array<Record<string, unknown>> = []
+
+      for (const match of markdown.matchAll(/^(#{2,3})\s+(.+?)\s*#*\s*$/gm)) {
+        const level = match[1].length
+        const text = match[2].trim()
+        const baseSlug = slugifyHeading(text)
+        const count = seen.get(baseSlug) || 0
+        seen.set(baseSlug, count + 1)
+        const slug = count === 0 ? baseSlug : `${baseSlug}-${count}`
+        const item: Record<string, unknown> = { text, link: `${route}#${slug}` }
+
+        if (level === 2) {
+          currentSection = item
+          sectionItems.push(item)
+        } else if (currentSection) {
+          const children = (currentSection.items as Array<Record<string, unknown>> | undefined) || []
+          children.push(item)
+          currentSection.items = children
+        }
+      }
+
+      return {
+        text: title,
+        collapsed: false,
+        items: [{ text: 'Abrir módulo', link: route }, ...sectionItems],
+      }
+    })
+  })
+}
+
+const theorySidebar = [
+  { text: 'Trilha teórica', link: '/' },
+  ...theoryNavigation(),
+]
+
 export default defineConfig({
   lang: 'pt-BR',
   title: 'ETB · LTP1',
@@ -48,13 +116,13 @@ export default defineConfig({
   lastUpdated: true,
   themeConfig: {
     nav: [
-      { text: 'Início', link: '/' },
-      { text: 'Teoria', link: '/teoria/modulo1/modulo1' },
+      { text: 'Teoria', link: '/' },
       { text: 'Exercícios', link: '/exercicios/01_exercicios_entrada_saida_dados' },
       { text: 'Projetos', link: '/projetos/projetoA1/projetoA1' },
     ],
     sidebar: {
-      '/teoria/': [{ text: 'Teoria', collapsed: false, items: markdownItems('teoria') }],
+      '/': theorySidebar,
+      '/teoria/': theorySidebar,
       '/exercicios/': [{ text: 'Exercícios', collapsed: false, items: markdownItems('exercicios') }],
       '/projetos/': [{ text: 'Projetos', collapsed: false, items: markdownItems('projetos') }],
     },
