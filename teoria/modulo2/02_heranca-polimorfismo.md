@@ -1,0 +1,47 @@
+# Herança e polimorfismo
+
+## Herança e especialização
+
+Herança permite criar uma classe mais específica a partir de outra. A subclasse herda os membros acessíveis da superclasse e pode acrescentar ou especializar comportamentos. Java permite uma única superclasse direta.
+
+```java
+class ContaBancaria {
+    protected double saldo;
+
+    public void depositar(double valor) {
+        if (valor > 0) saldo += valor;
+    }
+}
+
+class ContaPoupanca extends ContaBancaria {
+    public void aplicarRendimento(double taxa) {
+        if (taxa > 0) saldo += saldo * taxa;
+    }
+}
+```
+
+`extends` declara a relação de herança. `super(...)` chama um construtor da superclasse e precisa ser a primeira instrução do construtor da subclasse. Use herança quando a relação “é um tipo de” representar o domínio. Se a classe apenas usa outra, composição costuma ser mais adequada.
+
+## Polimorfismo e sobrescrita
+
+Polimorfismo permite tratar instâncias de classes diferentes por um tipo comum. A implementação executada depende do tipo real do objeto.
+
+```java
+class Pagamento {
+    public double calcularTaxa() {
+        return 0;
+    }
+}
+
+class PagamentoCartao extends Pagamento {
+    @Override
+    public double calcularTaxa() {
+        return 2.5;
+    }
+}
+
+Pagamento pagamento = new PagamentoCartao();
+System.out.println(pagamento.calcularTaxa()); // Executa a versão da subclasse.
+```
+
+A anotação `@Override` pede ao compilador que confirme a sobrescrita. Sobrescrever significa redefinir, na subclasse, um método herdado com assinatura compatível. Sobrecarga significa declarar métodos de mesmo nome com parâmetros diferentes. São conceitos distintos.

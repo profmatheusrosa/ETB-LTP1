@@ -1,4 +1,4 @@
-# Seção 1: Preparando o Terreno - Ambiente e Introdução
+# Preparando o terreno: ambiente e introdução
 Antes de escrevermos nossa primeira linha de código Java, precisamos garantir que nosso computador esteja pronto.
 
 ## 1.1 Entendendo o Ecossistema Java: JDK, JRE e JVM
@@ -100,11 +100,11 @@ Vamos criar e entender o programa mais clássico da programação.
     *   **Saída Esperada:** `Hello, World!` será impresso no seu terminal.
 
 5.  **Compilação e Execução (Via IDE):**
-    *   A maioria das IDEs tem um botão "Run" (geralmente um ícone de triângulo verde ▶️).
+    *   A maioria das IDEs tem um botão "Run" (geralmente um ícone de triângulo verde ).
     *   Clique com o botão direito no arquivo `HelloWorld.java` ou dentro do editor e procure por uma opção como "Run 'HelloWorld.main()'".
     *   A IDE compilará e executará o código para você, exibindo a saída em um painel de console integrado.
 
-##  Prática 1.1
+## Prática 1.1
 1.  Certifique-se de que seu JDK está instalado e configurado corretamente (`java -version`, `javac -version`).
 2.  Crie, compile e execute o programa `HelloWorld.java` usando o terminal.
 3.  Tente executar o mesmo programa usando uma IDE de sua escolha.

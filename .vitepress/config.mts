@@ -92,7 +92,7 @@ function theoryNavigation(): Array<Record<string, unknown>> {
         const absolutePath = join(directory, file)
         const markdown = readFileSync(absolutePath, 'utf8')
         const pageTitle = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || file
-        if (!/^Seção\s+\d+/i.test(pageTitle)) continue
+        if (/^(?:Resumo\b|Desafio final\b)/i.test(pageTitle)) continue
         const route = `/${relative(root, absolutePath).split(sep).join('/').replace(/\.md$/i, '')}`
         items.push({ text: pageTitle, link: route })
       }

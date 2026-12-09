@@ -1,4 +1,4 @@
-# Seção 2: A Caixa de Ferramentas - Elementos Básicos da Linguagem
+# Elementos básicos da linguagem
 Agora que temos nosso ambiente pronto e rodamos nosso primeiro programa, vamos explorar os blocos de construção fundamentais da linguagem Java.
 
 ## 2.1 Comentários
@@ -296,7 +296,7 @@ public class EntradaUsuario {
 }
 ```
 
-##  Prática 2.1: Variáveis e Tipos
+## Prática 2.1: Variáveis e Tipos
 1.  Crie um programa que declare variáveis para armazenar:
     *   O nome de um produto (`String`).
     *   O preço desse produto (`double`).
@@ -311,7 +311,7 @@ public class EntradaUsuario {
     Disponível: true
     ```
 
-##  Prática 2.2: Manipulação de Strings
+## Prática 2.2: Manipulação de Strings
 1.  Crie um programa que peça ao usuário para digitar seu nome completo usando `Scanner`.
 2.  Imprima:
     *   O nome completo em maiúsculas.
@@ -321,7 +321,7 @@ public class EntradaUsuario {
     *   As três últimas letras do nome.
     *   Substitua todos os espaços por underscores (`_`).
 
-##  Prática 2.3: Operadores
+## Prática 2.3: Operadores
 1.  Crie um programa que peça ao usuário dois números inteiros.
 2.  Calcule e imprima:
     *   A soma dos dois números.
@@ -333,7 +333,7 @@ public class EntradaUsuario {
 3.  Verifique e imprima se o primeiro número é maior que o segundo.
 4.  Verifique e imprima se ambos os números são positivos (`> 0`).
 
-##  Prática 2.4: Calculadora Simples
+## Prática 2.4: Calculadora Simples
 1.  Crie um programa que funcione como uma calculadora básica:
     *   Peça ao usuário para digitar o primeiro número (`double`).
     *   Peça ao usuário para digitar o segundo número (`double`).
