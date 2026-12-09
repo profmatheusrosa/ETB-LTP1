@@ -53,29 +53,14 @@ function slugifyHeading(heading: string): string {
 
 function headingItems(markdown: string, route: string): Array<Record<string, unknown>> {
   const seen = new Map<string, number>()
-  let currentSection: Record<string, unknown> | undefined
-  const sectionItems: Array<Record<string, unknown>> = []
-
-  for (const match of markdown.matchAll(/^(#{2,3})\s+(.+?)\s*#*\s*$/gm)) {
-    const level = match[1].length
-    const text = match[2].trim()
+  return [...markdown.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((match) => {
+    const text = match[1].trim()
     const baseSlug = slugifyHeading(text)
     const count = seen.get(baseSlug) || 0
     seen.set(baseSlug, count + 1)
     const slug = count === 0 ? baseSlug : `${baseSlug}-${count}`
-    const item: Record<string, unknown> = { text, link: `${route}#${slug}` }
-
-    if (level === 2) {
-      currentSection = item
-      sectionItems.push(item)
-    } else if (currentSection) {
-      const children = (currentSection.items as Array<Record<string, unknown>> | undefined) || []
-      children.push(item)
-      currentSection.items = children
-    }
-  }
-
-  return sectionItems
+    return { text, link: `${route}#${slug}` }
+  })
 }
 
 function theoryNavigation(): Array<Record<string, unknown>> {
@@ -97,7 +82,7 @@ function theoryNavigation(): Array<Record<string, unknown>> {
     const indexMarkdown = readFileSync(indexPath, 'utf8')
     const title = indexMarkdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || directoryName
     const indexRoute = `/${relative(root, indexPath).split(sep).join('/').replace(/\.md$/i, '')}`
-    const items: Array<Record<string, unknown>> = [{ text: 'Abrir módulo', link: indexRoute }]
+    const items: Array<Record<string, unknown>> = []
 
     if (moduleFiles.length === 1) {
       items.push(...headingItems(indexMarkdown, indexRoute))
@@ -107,11 +92,9 @@ function theoryNavigation(): Array<Record<string, unknown>> {
         const absolutePath = join(directory, file)
         const markdown = readFileSync(absolutePath, 'utf8')
         const pageTitle = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || file
+        if (!/^Seção\s+\d+/i.test(pageTitle)) continue
         const route = `/${relative(root, absolutePath).split(sep).join('/').replace(/\.md$/i, '')}`
-        const page: Record<string, unknown> = { text: pageTitle, link: route }
-        const subheadings = headingItems(markdown, route)
-        if (subheadings.length > 0) page.items = subheadings
-        items.push(page)
+        items.push({ text: pageTitle, link: route })
       }
     }
 

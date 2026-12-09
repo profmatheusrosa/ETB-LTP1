@@ -1,9 +1,7 @@
 # Seção 3: Tomando Decisões e Repetindo Tarefas - Estruturas de Controle
-
 Programas interessantes geralmente não executam apenas uma sequência linear de comandos. Eles precisam tomar decisões baseadas em condições e repetir tarefas. Para isso, usamos as estruturas de controle.
 
 ## 3.1 Estruturas de Seleção (Decisão)
-
 Permitem que o programa escolha qual bloco de código executar com base em uma condição booleana (`true` ou `false`).
 
 *   **`if`:** Executa um bloco de código *se* a condição for verdadeira.
@@ -65,7 +63,6 @@ Permitem que o programa escolha qual bloco de código executar com base em uma c
     ```
 
 ## 3.2 Estrutura de Múltipla Escolha: `switch-case`
-
 É uma alternativa ao `if-else if-else` quando você precisa comparar uma variável com vários valores constantes específicos (inteiros, caracteres, Strings ou enums - veremos enums depois).
 
 *   **Sintaxe:**
@@ -148,7 +145,6 @@ Permitem que o programa escolha qual bloco de código executar com base em uma c
 **`switch` vs `if-else if`:** Use `switch` quando tiver uma variável sendo comparada com múltiplos valores *constantes*. Use `if-else if` para condições mais complexas (intervalos, múltiplas variáveis, etc.).
 
 ## 3.3 Estruturas de Repetição (Loops)
-
 Permitem executar um bloco de código várias vezes.
 
 *   **`for`:** Ideal quando você sabe *quantas vezes* quer repetir o bloco de código.
@@ -233,7 +229,6 @@ Permitem executar um bloco de código várias vezes.
     ```
 
 ## 3.4 Controle de Fluxo Dentro de Loops: `break` e `continue`
-
 *   **`break`:** Interrompe imediatamente a execução do loop (`for`, `while`, `do-while` ou `switch`) mais interno em que se encontra. O programa continua na primeira instrução *após* o loop.
 
     ```java
@@ -263,21 +258,18 @@ Permitem executar um bloco de código várias vezes.
     // Saída: Processando i = 0, Processando i = 1, Pulando..., Processando i = 3, Processando i = 4
     ```
 
-## ✨ Prática 3.1: Verificação Par/Ímpar ✨
-
+##  Prática 3.1: Verificação Par/Ímpar
 1.  Crie um programa que peça ao usuário um número inteiro.
 2.  Use `if-else` e o operador módulo (`%`) para verificar se o número é par ou ímpar.
 3.  Imprima o resultado (ex: "O número 10 é par." ou "O número 7 é ímpar.").
 
-## ✨ Prática 3.2: Calculadora com `switch` ✨
-
+##  Prática 3.2: Calculadora com `switch`
 1.  Revisite a Prática 2.4 (Calculadora Simples).
 2.  Em vez de usar `if-else if`, use uma estrutura `switch` para lidar com as diferentes operações (`+`, `-`, `*`, `/`) digitadas pelo usuário (lembre-se que `switch` funciona com Strings a partir do Java 7).
 3.  Inclua um `default` case para operações inválidas.
 4.  Mantenha a verificação para evitar divisão por zero.
 
-## ✨ Prática 3.3: Tabuada com `for` ✨
-
+##  Prática 3.3: Tabuada com `for`
 1.  Peça ao usuário um número inteiro.
 2.  Use um loop `for` para calcular e imprimir a tabuada desse número, de 1 a 10.
     *   Exemplo de saída para o número 7:
@@ -289,8 +281,7 @@ Permitem executar um bloco de código várias vezes.
         7 x 10 = 70
         ```
 
-## ✨ Prática 3.4: Adivinhe o Número com `while` ✨
-
+##  Prática 3.4: Adivinhe o Número com `while`
 1.  Gere um número aleatório entre 1 e 100. (Dica: use `int numeroSecreto = (int)(Math.random() * 100) + 1;`. Você pode precisar importar `java.util.Random` e usar `Random random = new Random(); int numeroSecreto = random.nextInt(100) + 1;` também).
 2.  Use um loop `while` para pedir ao usuário que adivinhe o número.
 3.  Dentro do loop:
@@ -300,8 +291,7 @@ Permitem executar um bloco de código várias vezes.
     *   O loop deve continuar *enquanto* o palpite for diferente do número secreto.
 4.  Conte quantas tentativas o usuário levou para acertar e mostre no final.
 
-## ✨ Prática 3.5: Menu com `do-while` ✨
-
+##  Prática 3.5: Menu com `do-while`
 1.  Crie um programa que simule um caixa eletrônico simples usando `do-while`.
 2.  Mantenha uma variável para o saldo (`double`, comece com um valor, ex: 1000.0).
 3.  Exiba um menu com opções:

@@ -1,5 +1,4 @@
-# Resumo do Módulo 1 🎉
-
+# Resumo do Módulo 1
 Parabéns por completar o Módulo 1!
 
 Neste módulo, você aprendeu:

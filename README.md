@@ -4,7 +4,7 @@ Materiais e orientações da disciplina LTP1 (Linguagens e Técnicas de Programa
 
 ## Trilha teórica
 
-A teoria está organizada em módulos Markdown. No site, a barra lateral mostra os módulos e as páginas de cada seção; o índice “Nesta página” reúne atalhos para as subseções do conteúdo aberto.
+A teoria está organizada em módulos Markdown. O menu lateral liga às seções; o índice “Nesta página” liga às subseções do conteúdo aberto.
 
 1. [Módulo 1 — Fundamentos da Programação com Java](teoria/modulo1/modulo1.md)
 2. [Módulo 2 — Programação Orientada a Objetos](teoria/modulo2/modulo2.md)

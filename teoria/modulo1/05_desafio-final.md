@@ -1,5 +1,4 @@
-# 🚀 Desafio Final do Módulo 1 🚀
-
+#  Desafio Final do Módulo 1
 **Título:** Calculadora de IMC (Índice de Massa Corporal) Interativa
 
 **Objetivo:** Criar um programa que calcula o IMC de um usuário, classifica o resultado e pergunta se ele deseja calcular novamente.

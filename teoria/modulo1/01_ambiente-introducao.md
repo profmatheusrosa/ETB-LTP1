@@ -1,9 +1,7 @@
 # Seção 1: Preparando o Terreno - Ambiente e Introdução
-
 Antes de escrevermos nossa primeira linha de código Java, precisamos garantir que nosso computador esteja pronto.
 
 ## 1.1 Entendendo o Ecossistema Java: JDK, JRE e JVM
-
 É comum ouvir esses três acrônimos. Vamos entendê-los:
 
 *   **JVM (Java Virtual Machine - Máquina Virtual Java):** É o "coração" do Java. A JVM é um ambiente de execução que interpreta o código Java compilado (bytecode) e o traduz para instruções que o seu sistema operacional específico entende. É isso que garante a portabilidade do Java (`Write Once, Run Anywhere` - Escreva uma vez, Rode em qualquer lugar). Você não interage diretamente com a JVM, mas ela está sempre lá quando você executa um programa Java.
@@ -11,7 +9,6 @@ Antes de escrevermos nossa primeira linha de código Java, precisamos garantir q
 *   **JDK (Java Development Kit - Kit de Desenvolvimento Java):** É o pacote completo para *desenvolvedores* Java. Ele inclui tudo o que o JRE tem (JVM + bibliotecas) e adiciona as ferramentas necessárias para *desenvolver* aplicações Java, como o compilador (`javac`), o depurador (`jdb`), e outras utilidades. **É o JDK que precisamos instalar.**
 
 ## 1.2 Instalação do JDK (Java Development Kit)
-
 1.  **Download:**
     *   Acesse o site oficial da Oracle ([https://www.oracle.com/java/technologies/downloads/](https://www.oracle.com/java/technologies/downloads/)) ou uma distribuição OpenJDK como a Adoptium ([https://adoptium.net/](https://adoptium.net/)).
     *   **Recomendação:** Para iniciantes, a versão LTS (Long-Term Support) mais recente (como Java 17 ou 21 no momento da escrita) é uma ótima escolha, pois oferece estabilidade e suporte prolongado.
@@ -26,7 +23,6 @@ Antes de escrevermos nossa primeira linha de código Java, precisamos garantir q
     *   Se ambos os comandos exibirem a versão do JDK que você acabou de instalar, a instalação foi bem-sucedida! Caso contrário, você precisará configurar as variáveis de ambiente.
 
 ## 1.3 Configuração de Variáveis de Ambiente (Principalmente Windows)
-
 **Por que configurar?** As variáveis de ambiente dizem ao sistema operacional onde encontrar os executáveis do Java (como `java` para executar e `javac` para compilar) a partir de qualquer diretório no seu terminal.
 
 1.  **Acesse as Variáveis de Ambiente:**
@@ -43,7 +39,6 @@ Antes de escrevermos nossa primeira linha de código Java, precisamos garantir q
 4.  **Verificação (Novamente):** Abra um **novo** terminal/prompt de comando (é importante abrir um novo para carregar as novas variáveis) e execute `java -version` e `javac -version` novamente. Agora deve funcionar.
 
 ## 1.4 Escolhendo uma IDE (Ambiente de Desenvolvimento Integrado)
-
 Embora você possa escrever código Java em um editor de texto simples e compilar/executar pelo terminal, usar uma IDE torna o desenvolvimento muito mais produtivo. Uma IDE oferece:
 
 *   **Editor de Código Inteligente:** Com destaque de sintaxe, autocompletar, sugestões e refatoração.
@@ -60,7 +55,6 @@ Embora você possa escrever código Java em um editor de texto simples e compila
 **Recomendação:** Comece com o VS Code pela sua simplicidade ou experimente o IntelliJ IDEA Community if preferir uma experiência mais focada em Java desde o início.
 
 ## 1.5 Seu Primeiro Programa: "Hello, World!"
-
 Vamos criar e entender o programa mais clássico da programação.
 
 1.  **Crie o Arquivo:** Abra sua IDE ou um editor de texto simples. Crie um novo arquivo chamado `HelloWorld.java` (o nome do arquivo **deve** ser exatamente igual ao nome da classe pública, incluindo maiúsculas e minúsculas).
@@ -110,8 +104,7 @@ Vamos criar e entender o programa mais clássico da programação.
     *   Clique com o botão direito no arquivo `HelloWorld.java` ou dentro do editor e procure por uma opção como "Run 'HelloWorld.main()'".
     *   A IDE compilará e executará o código para você, exibindo a saída em um painel de console integrado.
 
-## ✨ Prática 1.1 ✨
-
+##  Prática 1.1
 1.  Certifique-se de que seu JDK está instalado e configurado corretamente (`java -version`, `javac -version`).
 2.  Crie, compile e execute o programa `HelloWorld.java` usando o terminal.
 3.  Tente executar o mesmo programa usando uma IDE de sua escolha.

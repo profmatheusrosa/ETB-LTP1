@@ -1,9 +1,7 @@
 # Seção 2: A Caixa de Ferramentas - Elementos Básicos da Linguagem
-
 Agora que temos nosso ambiente pronto e rodamos nosso primeiro programa, vamos explorar os blocos de construção fundamentais da linguagem Java.
 
 ## 2.1 Comentários
-
 Comentários são textos ignorados pelo compilador, usados para explicar o código para outros desenvolvedores (ou para você mesmo no futuro).
 
 ```java
@@ -32,7 +30,6 @@ public class Comentarios {
 **Boas Práticas:** Use comentários para explicar o porquê de algo ser feito de uma certa maneira, não apenas o que está sendo feito (o código em si já mostra o quê).
 
 ## 2.2 Variáveis e Tipos Primitivos
-
 **Variáveis** são contêineres que armazenam dados na memória. Em Java, toda variável deve ter um **tipo** definido, que determina que tipo de dado ela pode armazenar e quanta memória ocupa. Java é uma linguagem ***fortemente tipada***.
 
 **Tipos Primitivos:** São os tipos de dados mais básicos, incorporados diretamente na linguagem.
@@ -98,7 +95,6 @@ int numeroVidas = 3;
 ```
 
 ## 2.3 A Classe `String`
-
 Embora não seja um tipo primitivo, a classe `String` é fundamental em Java para representar sequências de caracteres (texto). Strings são **objetos**.
 
 *   **Declaração:** Usa aspas duplas (`"`).
@@ -151,7 +147,6 @@ Embora não seja um tipo primitivo, a classe `String` é fundamental em Java par
     ```
 
 ## 2.4 Operadores
-
 Operadores são símbolos especiais que realizam operações em operandos (valores ou variáveis).
 
 *   **Operadores Aritméticos:** Realizam cálculos matemáticos.
@@ -245,7 +240,6 @@ Operadores são símbolos especiais que realizam operações em operandos (valor
 *   **Precedência de Operadores:** Assim como na matemática, os operadores têm uma ordem de execução (ex: `*` e `/` antes de `+` e `-`). Use parênteses `()` para controlar a ordem quando necessário ou para tornar o código mais claro. Ex: `(a + b) * c`.
 
 ## 2.5 Entrada e Saída Básica
-
 Já vimos a saída com `System.out.println()`. Como lemos dados digitados pelo usuário? Usando a classe `Scanner`.
 
 *   **Saída:**
@@ -302,8 +296,7 @@ public class EntradaUsuario {
 }
 ```
 
-## ✨ Prática 2.1: Variáveis e Tipos ✨
-
+##  Prática 2.1: Variáveis e Tipos
 1.  Crie um programa que declare variáveis para armazenar:
     *   O nome de um produto (`String`).
     *   O preço desse produto (`double`).
@@ -318,8 +311,7 @@ public class EntradaUsuario {
     Disponível: true
     ```
 
-## ✨ Prática 2.2: Manipulação de Strings ✨
-
+##  Prática 2.2: Manipulação de Strings
 1.  Crie um programa que peça ao usuário para digitar seu nome completo usando `Scanner`.
 2.  Imprima:
     *   O nome completo em maiúsculas.
@@ -329,8 +321,7 @@ public class EntradaUsuario {
     *   As três últimas letras do nome.
     *   Substitua todos os espaços por underscores (`_`).
 
-## ✨ Prática 2.3: Operadores ✨
-
+##  Prática 2.3: Operadores
 1.  Crie um programa que peça ao usuário dois números inteiros.
 2.  Calcule e imprima:
     *   A soma dos dois números.
@@ -342,8 +333,7 @@ public class EntradaUsuario {
 3.  Verifique e imprima se o primeiro número é maior que o segundo.
 4.  Verifique e imprima se ambos os números são positivos (`> 0`).
 
-## ✨ Prática 2.4: Calculadora Simples ✨
-
+##  Prática 2.4: Calculadora Simples
 1.  Crie um programa que funcione como uma calculadora básica:
     *   Peça ao usuário para digitar o primeiro número (`double`).
     *   Peça ao usuário para digitar o segundo número (`double`).

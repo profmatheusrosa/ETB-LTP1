@@ -1,6 +1,6 @@
 # Teoria de LTP1
 
-A trilha teórica organiza os conteúdos de Java em módulos. Use a barra lateral para navegar pelas seções e subtópicos de cada módulo.
+A trilha teórica organiza os conteúdos de Java em módulos. O menu lateral leva às seções; o índice “Nesta página” reúne atalhos para as subseções do conteúdo aberto.
 
 ## Módulos teóricos
 
