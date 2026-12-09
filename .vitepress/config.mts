@@ -51,7 +51,7 @@ function slugifyHeading(heading: string): string {
     .toLowerCase()
 }
 
-function headingItems(markdown: string, route: string): Array<Record<string, unknown>> {
+function sectionLinks(markdown: string, route: string): Array<Record<string, unknown>> {
   const seen = new Map<string, number>()
   return [...markdown.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((match) => {
     const text = match[1].trim()
@@ -85,7 +85,7 @@ function theoryNavigation(): Array<Record<string, unknown>> {
     const items: Array<Record<string, unknown>> = []
 
     if (moduleFiles.length === 1) {
-      items.push(...headingItems(indexMarkdown, indexRoute))
+      items.push(...sectionLinks(indexMarkdown, indexRoute))
     } else {
       for (const file of moduleFiles) {
         if (file === indexFile) continue

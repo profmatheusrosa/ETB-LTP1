@@ -2,7 +2,9 @@
 
 Arrays e coleções guardam grupos de valores. Arrays têm tamanho fixo. As coleções da biblioteca Java oferecem operações e comportamentos próprios para conjuntos de dados que podem crescer ou precisam de regras de organização específicas.
 
-## Arrays: sequência de tamanho fixo
+## Arrays
+
+### Arrays: sequência de tamanho fixo
 
 Um array armazena elementos do mesmo tipo e tem tamanho definido quando é criado. Os índices começam em zero e vão até `length - 1`.
 
@@ -25,7 +27,7 @@ String[] dias = {"segunda", "terça", "quarta"};
 
 Acessar um índice fora dos limites causa `ArrayIndexOutOfBoundsException`. Verifique o índice antes de ler ou escrever.
 
-## Percorrer e processar arrays
+### Percorrer e processar arrays
 
 O `for` tradicional dá acesso ao índice e é útil quando o algoritmo precisa da posição. O `for-each` percorre os elementos quando o índice não é necessário.
 
@@ -47,7 +49,7 @@ for (int valor : valores) {
 
 O tipo de retorno de um array de objetos pode conter referências nulas até que cada posição seja inicializada. Os arrays de tipos primitivos começam com valores padrão, como `0` e `false`.
 
-## Arrays multidimensionais
+### Arrays multidimensionais
 
 Um array bidimensional pode representar uma tabela de linhas e colunas. Em Java, ele é um array cujos elementos também são arrays.
 
@@ -67,7 +69,7 @@ for (int linha = 0; linha < matriz.length; linha++) {
 
 As linhas podem ter tamanhos diferentes. Por isso, use `matriz[linha].length` para obter o número de colunas daquela linha.
 
-## Copiar, comparar e ordenar arrays
+### Copiar, comparar e ordenar arrays
 
 Atribuir um array a outra variável copia a referência, não os elementos. As duas variáveis passam a apontar para o mesmo array.
 
@@ -91,7 +93,9 @@ System.out.println(Arrays.toString(copia)); // [2, 5, 7]
 
 `==` compara se duas referências apontam para o mesmo array. Use `Arrays.equals(a, b)` para comparar os elementos.
 
-## List e ArrayList
+## Coleções
+
+### List e ArrayList
 
 `List` representa uma sequência ordenada que permite elementos repetidos. `ArrayList` é uma implementação de tamanho variável.
 
@@ -113,7 +117,7 @@ Use tipos genéricos, como `List<String>`, para declarar que tipo de elemento a 
 
 Prefira declarar a variável pelo tipo da interface (`List`) e criar a instância com a implementação (`new ArrayList<>`). Isso facilita trocar a implementação no futuro.
 
-## Set: elementos sem repetição
+### Set: elementos sem repetição
 
 `Set` representa uma coleção sem elementos duplicados. `HashSet` é útil quando a ordem não importa e a busca por existência é frequente.
 
@@ -132,7 +136,7 @@ System.out.println(cursos.contains("Java")); // true
 
 `HashSet` não garante uma ordem estável de iteração. Se precisar preservar a ordem de inserção, considere `LinkedHashSet`. Se quiser manter elementos em ordem natural, considere `TreeSet`.
 
-## Map: associação entre chave e valor
+### Map: associação entre chave e valor
 
 `Map` associa cada chave a um valor. As chaves são únicas; inserir outra entrada com a mesma chave substitui o valor anterior.
 
@@ -150,7 +154,7 @@ System.out.println(precos.containsKey("caneta"));
 
 `get` retorna `null` quando a chave não existe. Verifique com `containsKey` ou use `getOrDefault` quando precisar de um valor alternativo.
 
-## Escolher a estrutura adequada
+### Escolher a estrutura adequada
 
 Use um array quando o tamanho é conhecido e não precisa mudar. Use `List` quando a ordem importa e podem existir repetições. Use `Set` quando cada elemento deve aparecer uma única vez. Use `Map` quando cada valor precisa ser encontrado por uma chave.
 
