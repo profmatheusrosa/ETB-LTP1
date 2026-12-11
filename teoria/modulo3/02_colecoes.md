@@ -4,6 +4,8 @@
 
 `List` representa uma sequência ordenada que permite elementos repetidos. `ArrayList` é uma implementação de tamanho variável.
 
+Tipos genéricos, como `List<String>`, declaram que tipo de elemento a coleção aceita. Para armazenar valores primitivos, use tipos empacotadores, como `Integer` e `Double`; o Java converte entre eles e os tipos primitivos em muitos contextos.
+
 ```java
 import java.util.ArrayList;
 import java.util.List;
@@ -17,8 +19,6 @@ System.out.println(nomes.get(0)); // Ana
 nomes.remove("Bia");
 System.out.println(nomes.size()); // 2
 ```
-
-Use tipos genéricos, como `List<String>`, para declarar que tipo de elemento a lista aceita. Para tipos primitivos, use os tipos empacotadores, como `Integer` e `Double`; o Java converte entre eles e os primitivos em muitos contextos.
 
 Prefira declarar a variável pelo tipo da interface (`List`) e criar a instância com a implementação (`new ArrayList<>`). Isso facilita trocar a implementação no futuro.
 
@@ -63,4 +63,13 @@ System.out.println(precos.containsKey("caneta"));
 
 Use um array quando o tamanho é conhecido e não precisa mudar. Use `List` quando a ordem importa e podem existir repetições. Use `Set` quando cada elemento deve aparecer uma única vez. Use `Map` quando cada valor precisa ser encontrado por uma chave.
 
-Consulte os exercícios de [vetores](/exercicios/04_exercicios_vetores) e os [projetos práticos](/projetos/projetoA1/projetoA1) para aplicar esses conceitos em situações de programação.
+## Prática: selecionar uma estrutura
+
+Para cada situação, escolha entre array, `List`, `Set` e `Map` e justifique sua decisão:
+
+* Guardar as notas de uma turma cujo número de estudantes foi informado no início.
+* Manter uma lista de tarefas na ordem em que foram adicionadas, permitindo tarefas repetidas.
+* Registrar cada código de disciplina uma única vez.
+* Consultar o preço de um produto a partir do nome cadastrado.
+
+Depois, escreva um pequeno programa que implemente duas situações. Mostre pelo menos uma operação de inserção, uma consulta e um caso em que a estrutura rejeita ou substitui um valor repetido. Use os [exercícios de vetores](/exercicios/04_exercicios_vetores) e os [projetos práticos](/projetos/projetoA1/projetoA1) como prática complementar.

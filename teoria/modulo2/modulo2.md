@@ -4,6 +4,7 @@ Este módulo apresenta os elementos centrais da programação orientada a objeto
 
 ## Conteúdo do módulo
 
-1. [Classes e objetos](./01_classes-objetos.md)
-2. [Herança e polimorfismo](./02_heranca-polimorfismo.md)
-3. [Abstrações e contratos](./03_abstracoes-contratos.md)
+* [Classes e objetos](./01_classes-objetos.md)
+* [Encapsulamento e validação](./02_encapsulamento.md)
+* [Herança e polimorfismo](./03_heranca-polimorfismo.md)
+* [Abstrações e contratos](./04_abstracoes-contratos.md)

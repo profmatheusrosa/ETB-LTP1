@@ -18,6 +18,6 @@ Métodos usados com frequência incluem `append`, `insert`, `delete`, `replace` 
 
 ## StringBuffer e escolha da classe
 
-`StringBuffer` oferece operações semelhantes às de `StringBuilder`, com sincronização nos métodos. Essa sincronização pode ser útil quando o mesmo buffer mutável é compartilhado entre threads, mas pode adicionar custo.
+`StringBuffer` oferece operações semelhantes às de `StringBuilder`, com sincronização nos métodos. Isso protege chamadas individuais ao buffer, mas não torna automaticamente atômica uma sequência de chamadas nem protege regras externas que dependem de vários passos. Compartilhar a instância entre threads pode exigir sincronização adicional e também pode adicionar custo.
 
-Prefira `StringBuilder` quando o buffer é usado localmente por uma única thread. Use `StringBuffer` apenas quando precisar compartilhar a mesma instância entre threads e a sincronização do objeto atender ao caso. Para concatenações simples e curtas, o operador `+` costuma ser claro e adequado.
+Prefira `StringBuilder` quando o buffer é usado localmente por uma única thread. Use `StringBuffer` somente quando suas operações sincronizadas forem adequadas ao caso concorrente. Para concatenações simples e curtas, o operador `+` costuma ser claro e adequado.

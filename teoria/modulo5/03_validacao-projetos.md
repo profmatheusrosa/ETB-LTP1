@@ -14,6 +14,15 @@ if (opcao < 0 || opcao > 3) {
 
 Não use um `try/catch` vazio. Ele elimina a informação sobre o erro e torna o comportamento difícil de entender. Se não puder resolver a exceção naquele nível, permita que ela seja propagada ou converta-a preservando a causa.
 
+## Exercício: condição ou exceção?
+
+Classifique cada situação e implemente o tratamento adequado:
+
+* O usuário escolhe uma opção de menu que não existe. Mostre uma mensagem e permita uma nova escolha.
+* Um método `sacar` recebe um valor negativo, que viola o contrato da operação. Lance uma exceção apropriada e trate-a no ponto que consegue explicar o problema.
+
+Para cada caso, explique por que uma condição ou uma exceção representa melhor a situação. Teste também uma entrada válida para confirmar que o fluxo normal continua funcionando.
+
 ## Aplicação nos projetos
 
 Nos projetos de orientação a objetos, valide argumentos em construtores e métodos. Em projetos que exigem exceções personalizadas, crie uma classe de exceção para cada regra específica do domínio e capture-a no ponto em que o programa puder informar o problema ou pedir nova entrada.

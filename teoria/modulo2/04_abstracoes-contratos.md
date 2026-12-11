@@ -2,7 +2,7 @@
 
 ## Classes abstratas
 
-Uma classe abstrata representa uma ideia geral que não deve ser instanciada diretamente. Pode combinar métodos concretos, atributos e métodos abstratos, que as subclasses precisam implementar.
+Uma classe abstrata representa uma ideia geral que não deve ser instanciada diretamente. Pode combinar métodos concretos, atributos e métodos abstratos, que as subclasses precisam implementar. Aqui, “abstrata” é um recurso da linguagem Java; na página de classes e objetos, “abstração” significa selecionar características relevantes ao modelar um problema.
 
 ```java
 abstract class Forma {
@@ -54,10 +54,14 @@ class Produto implements Descontavel {
 }
 ```
 
-Interfaces podem declarar métodos abstratos e também métodos `default` ou `static`. Use uma interface para representar uma capacidade ou contrato que diferentes classes podem cumprir. A lista de exercícios de [classes e objetos](/exercicios/05_exercicios_classes_objetos), [métodos](/exercicios/06_exercicios_metodos), [construtores](/exercicios/07_construtores), [encapsulamento](/exercicios/08_encapsulamento), [herança](/exercicios/09_heranca), [polimorfismo](/exercicios/10_polimorfismo), [classes abstratas](/exercicios/11_classes_abstratas) e [interfaces](/exercicios/12_interfaces) traz práticas para esses conceitos.
+Interfaces podem declarar métodos abstratos e também métodos `default` ou `static`. Use uma interface para representar uma capacidade ou contrato que diferentes classes podem cumprir.
 
 ## Como escolher a relação entre classes
 
 Use uma classe concreta quando o conceito puder ser instanciado diretamente. Use uma classe abstrata quando existir uma base comum com estado ou comportamento compartilhado. Use uma interface quando precisar definir um contrato que possa ser implementado por tipos diferentes.
 
 Prefira composição quando um objeto contém ou utiliza outro sem que exista uma relação de especialização. Essa escolha reduz dependências desnecessárias e facilita mudanças no modelo.
+
+## Praticar os conceitos de POO
+
+Use os exercícios de [classes e objetos](/exercicios/05_exercicios_classes_objetos), [métodos](/exercicios/06_exercicios_metodos), [construtores](/exercicios/07_construtores), [encapsulamento](/exercicios/08_encapsulamento), [herança](/exercicios/09_heranca), [polimorfismo](/exercicios/10_polimorfismo), [classes abstratas](/exercicios/11_classes_abstratas) e [interfaces](/exercicios/12_interfaces) em paralelo às seções correspondentes do módulo.

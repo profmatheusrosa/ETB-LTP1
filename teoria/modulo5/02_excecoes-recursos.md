@@ -14,6 +14,10 @@ class SaldoInsuficienteException extends Exception {
 class Conta {
     private double saldo;
 
+    Conta(double saldoInicial) {
+        saldo = saldoInicial;
+    }
+
     void sacar(double valor) throws SaldoInsuficienteException {
         if (valor <= 0) {
             throw new IllegalArgumentException("O valor deve ser positivo");
@@ -24,9 +28,20 @@ class Conta {
         saldo -= valor;
     }
 }
+
+class TesteConta {
+    public static void main(String[] args) {
+        Conta conta = new Conta(50);
+        try {
+            conta.sacar(80);
+        } catch (SaldoInsuficienteException e) {
+            System.out.println("Saque não realizado: " + e.getMessage());
+        }
+    }
+}
 ```
 
-Quem chama `sacar` precisa decidir como tratar `SaldoInsuficienteException`. A exceção guarda uma mensagem e pode incluir campos adicionais se o domínio precisar de mais informações, como o saldo atual e o valor solicitado.
+Quem chama `sacar` decide como tratar `SaldoInsuficienteException`. Neste exemplo, `TesteConta` informa que o saque falhou. A exceção guarda uma mensagem e pode incluir campos adicionais se o domínio precisar de mais informações, como o saldo atual e o valor solicitado.
 
 ## try-with-resources
 
@@ -45,3 +60,7 @@ try (BufferedReader leitor = new BufferedReader(new FileReader("dados.txt"))) {
 ```
 
 Para `Scanner` ligado ao teclado em programas pequenos, feche-o quando não houver mais leituras. Em aplicações maiores, avalie a propriedade do fluxo antes de fechar um `Scanner`, pois fechá-lo também fecha a entrada subjacente.
+
+## Exercício de consolidação
+
+Modifique o exemplo para ler duas linhas do arquivo. Depois, faça o programa lidar com um arquivo inexistente. Explique em uma frase quando o leitor é fechado e qual mensagem é exibida se ocorrer uma `IOException`. Inclua os dois casos nos testes.

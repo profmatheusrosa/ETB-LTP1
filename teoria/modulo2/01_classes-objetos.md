@@ -113,27 +113,4 @@ Acesse membros estáticos pelo nome da classe, como `Aluno.getTotalDeAlunos()`. 
 
 Use `static` para dados ou operações realmente compartilhados. Não transforme em estático um atributo que descreve cada instância.
 
-## Encapsulamento e validação
-
-Encapsulamento protege o estado interno e define como outras classes podem interagir com o objeto. Em Java, é comum tornar atributos `private` e expor operações públicas que preservam as regras da classe.
-
-```java
-class Termostato {
-    private double temperatura;
-
-    public double getTemperatura() {
-        return temperatura;
-    }
-
-    public void setTemperatura(double temperatura) {
-        if (temperatura < -50 || temperatura > 50) {
-            throw new IllegalArgumentException("Temperatura fora do intervalo");
-        }
-        this.temperatura = temperatura;
-    }
-}
-```
-
-`private` restringe o acesso à própria classe. `public` permite o acesso externo. Os modificadores `protected` e o acesso padrão permitem outras regras de visibilidade, usadas conforme a organização dos pacotes e da herança.
-
-Getters e setters não são obrigatórios para todo atributo. Forneça apenas as operações que fazem sentido para o modelo. Uma classe imutável, por exemplo, pode oferecer apenas leitura.
+Os exemplos desta página usam acesso direto aos atributos para apresentar primeiro a estrutura das classes e dos objetos. Na próxima seção, o encapsulamento mostra como controlar esse acesso e proteger as regras do estado interno.

@@ -41,17 +41,32 @@ try {
 
 Quando vários `catch` são usados, coloque primeiro os tipos mais específicos e depois os mais gerais. Um bloco para a superclasse não pode vir antes de um bloco para uma subclasse, pois o mais específico ficaria inalcançável.
 
+Use `finally` para uma ação que precisa ocorrer independentemente do resultado. Para fechar recursos que implementam `AutoCloseable`, prefira `try-with-resources`, apresentado na próxima página.
+
 ## Lançar e declarar exceções
 
 `throw` lança uma instância de exceção. `throws` declara que um método pode propagar uma exceção verificada para quem o chamou.
 
 ```java
-static double calcularMedia(double soma, int quantidade) {
-    if (quantidade <= 0) {
-        throw new IllegalArgumentException("A quantidade deve ser positiva");
+import java.io.IOException;
+
+class ExemploThrows {
+    static void simularLeitura() throws IOException {
+        throw new IOException("Falha simulada durante a leitura");
     }
-    return soma / quantidade;
+
+    public static void main(String[] args) {
+        try {
+            simularLeitura();
+        } catch (IOException e) {
+            System.out.println("Não foi possível concluir a leitura.");
+        }
+    }
 }
 ```
 
-Use `IllegalArgumentException` quando um argumento não atende ao contrato do método. Use `IllegalStateException` quando a operação não pode ser executada por causa do estado atual do objeto. Mensagens devem indicar a regra violada.
+O método declara `IOException` com `throws`, e o chamador trata a exceção com `catch`. A falha é simulada para destacar a propagação; uma operação real de leitura também pode lançar essa exceção. Use `IllegalArgumentException` quando um argumento não atende ao contrato do método. Use `IllegalStateException` quando a operação não pode ser executada por causa do estado atual do objeto. Mensagens devem indicar a regra violada.
+
+## Exercício de consolidação
+
+Altere o valor de `entrada` no exemplo de `try` e `catch` para testar uma conversão válida e outra inválida. Registre o que acontece em cada caso. Em seguida, identifique qual método declara a exceção verificada no exemplo acima e onde ela é tratada. Explique o que mudaria se o método chamador também declarasse `throws IOException` em vez de usar `catch`.

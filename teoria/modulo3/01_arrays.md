@@ -43,7 +43,7 @@ for (int valor : valores) {
 }
 ```
 
-O tipo de retorno de um array de objetos pode conter referências nulas até que cada posição seja inicializada. Os arrays de tipos primitivos começam com valores padrão, como `0` e `false`.
+As posições de um array de tipos de referência começam com `null` até receberem um objeto. As posições de arrays de tipos primitivos começam com valores padrão, como `0` e `false`.
 
 ## Arrays multidimensionais
 

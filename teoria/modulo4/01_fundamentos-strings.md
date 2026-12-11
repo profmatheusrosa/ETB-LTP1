@@ -16,7 +16,7 @@ Use `equals` para comparar o conteúdo de duas strings. O operador `==` compara 
 
 ```java
 String resposta = new String("sim");
-System.out.println(resposta == "sim");       // false em geral
+System.out.println(resposta == "sim");       // false: são referências diferentes
 System.out.println(resposta.equals("sim")); // true
 ```
 
